@@ -10,7 +10,7 @@ data class AccountSession(val accountId: String, val name: String, val email: St
 
 internal fun normalizeEmail(email: String) = email.trim().lowercase(Locale.ROOT)
 
-internal class LocalAccountRepository(private val database: LocalAccountDatabase) {
+internal class LocalAccountRepository(private val database: WellNestDatabase) {
     private val dao = database.accountDao()
 
     private fun LocalUserEntity.toSession() = AccountSession(id, name, email)

@@ -12,10 +12,10 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
-class WellnessViewModel(application: Application, accountId: String, initialName: String) : AndroidViewModel(application) {
-    private val repository = WellnessRepository(WellNestDatabase.getDatabase(application, accountId))
+class WellnessViewModel(application: Application, accountId: String, initialName: String, email: String) : AndroidViewModel(application) {
+    private val repository = WellnessRepository(WellNestDatabase.getDatabase(application), accountId, email)
     private val writes = Channel<suspend () -> Unit>(Channel.UNLIMITED)
-    private var current by mutableStateOf(WellnessState(WellnessEntity(), SleepEntity(), MoodEntity(), ActivityEntity(), emptyList(), emptyList()))
+    private var current by mutableStateOf(WellnessState(WellnessEntity(userId = accountId, userEmail = email), SleepEntity(userId = accountId, userEmail = email), MoodEntity(userId = accountId, userEmail = email), ActivityEntity(userId = accountId, userEmail = email), emptyList(), emptyList()))
     var ready by mutableStateOf(false)
         private set
     var databaseError by mutableStateOf<String?>(null)

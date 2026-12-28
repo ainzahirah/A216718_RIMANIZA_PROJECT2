@@ -53,8 +53,16 @@ class CommunityRepository(private val application: Application, private val acco
     }
 
     private suspend fun requireActiveAccount() {
-        val active = LocalAccountDatabase.getDatabase(application).accountDao().currentUser()
+        val active = WellNestDatabase.getDatabase(application).accountDao().currentUser()
         check(active?.accountId == accountId) { "Community account has changed." }
+    }
+
+    // Only store the verified community UID locally, alongside the account.
+    private suspend fun rememberFirebaseUid(uid: String) {
+        requireActiveAccount()
+        val updated = WellNestDatabase.getDatabase(application).accountDao()
+            .saveFirebaseUid(accountId, uid)
+        check(updated == 1) { "Community account no longer exists." }
     }
 
     private suspend fun userId(): String = identityMutex.withLock {
@@ -64,6 +72,7 @@ class CommunityRepository(private val application: Application, private val acco
         val boundUid = identityPrefs.getString("account:$accountId", null)
         if (existing != null && existing.isAnonymous && existing.uid == boundUid &&
             identityPrefs.getString("owner:${existing.uid}", null) == accountId) {
+            rememberFirebaseUid(existing.uid)
             return@withLock existing.uid
         }
 
@@ -76,6 +85,7 @@ class CommunityRepository(private val application: Application, private val acco
         check(previousOwner == null || previousOwner == accountId) { "Community identity already belongs to another account." }
         check(identityPrefs.edit().putString("account:$accountId", user.uid)
             .putString("owner:${user.uid}", accountId).commit()) { "Could not save community identity." }
+        rememberFirebaseUid(user.uid)
         user.uid
     }
 

@@ -27,69 +27,104 @@ data class WellnessValues(
         WaterData(waterGlasses, waterGoal), ActivityData(steps, stepGoal), MoodData(mood))
 }
 
-@Entity(tableName = "wellness")
+@Entity(tableName = "wellness", primaryKeys = ["userId", "id"],
+    foreignKeys = [ForeignKey(entity = LocalUserEntity::class,
+        parentColumns = ["id"], childColumns = ["userId"],
+        onDelete = ForeignKey.CASCADE)])
 data class WellnessEntity(
-    @PrimaryKey val id: Int = 1,
+    val id: Int = 1,
     val name: String = "Ain Zahirah",
     val activityLevel: String = "Light",
     val about: String = "",
     val darkMode: Boolean = false,
     val waterGoal: Int = 8,
     val date: String? = null,
-    val time: String? = null
+    val time: String? = null,
+    val userId: String,
+    val userEmail: String
 )
 
-@Entity(tableName = "sleep_records")
+@Entity(tableName = "sleep_records", primaryKeys = ["userId", "id"],
+    foreignKeys = [ForeignKey(entity = LocalUserEntity::class,
+        parentColumns = ["id"], childColumns = ["userId"],
+        onDelete = ForeignKey.CASCADE)])
 data class SleepEntity(
-    @PrimaryKey val id: Int = 1,
+    val id: Int = 1,
     val sleepStartMinutes: Int = 1380,
     val wakeMinutes: Int = 390,
     val date: String? = null,
-    val time: String? = null
+    val time: String? = null,
+    val userId: String,
+    val userEmail: String
 )
 
-@Entity(tableName = "mood_records")
+@Entity(tableName = "mood_records", primaryKeys = ["userId", "id"],
+    foreignKeys = [ForeignKey(entity = LocalUserEntity::class,
+        parentColumns = ["id"], childColumns = ["userId"],
+        onDelete = ForeignKey.CASCADE)])
 data class MoodEntity(
-    @PrimaryKey val id: Int = 1,
+    val id: Int = 1,
     val mood: String = "Happy",
     val date: String? = null,
-    val time: String? = null
+    val time: String? = null,
+    val userId: String,
+    val userEmail: String
 )
 
-@Entity(tableName = "activity_records")
+@Entity(tableName = "activity_records", primaryKeys = ["userId", "id"],
+    foreignKeys = [ForeignKey(entity = LocalUserEntity::class,
+        parentColumns = ["id"], childColumns = ["userId"],
+        onDelete = ForeignKey.CASCADE)])
 data class ActivityEntity(
-    @PrimaryKey val id: Int = 1,
+    val id: Int = 1,
     val steps: Int = 0,
     val stepGoal: Int = 8000,
     val date: String? = null,
-    val time: String? = null
+    val time: String? = null,
+    val userId: String,
+    val userEmail: String
 )
 
-@Entity(tableName = "reminders")
+@Entity(tableName = "reminders", primaryKeys = ["userId", "id"],
+    foreignKeys = [ForeignKey(entity = LocalUserEntity::class,
+        parentColumns = ["id"], childColumns = ["userId"],
+        onDelete = ForeignKey.CASCADE)])
 data class ReminderEntity(
-    @PrimaryKey val id: Int,
+    val id: Int,
     val title: String,
     val reminderTime: String,
     val enabled: Boolean = false,
     val date: String? = null,
-    val time: String? = null
+    val time: String? = null,
+    val userId: String,
+    val userEmail: String
 )
 
-@Entity(tableName = "water_records")
+@Entity(tableName = "water_records", primaryKeys = ["userId", "number"],
+    foreignKeys = [ForeignKey(entity = LocalUserEntity::class,
+        parentColumns = ["id"], childColumns = ["userId"],
+        onDelete = ForeignKey.CASCADE)])
 data class WaterRecordEntity(
-    @PrimaryKey val number: Int,
+    val number: Int,
     val glasses: Int = 1,
     val date: String? = null,
-    val time: String? = null
+    val time: String? = null,
+    val userId: String,
+    val userEmail: String
 )
 
-@Entity(tableName = "wellness_history")
+@Entity(tableName = "wellness_history",
+    foreignKeys = [ForeignKey(entity = LocalUserEntity::class,
+        parentColumns = ["id"], childColumns = ["userId"],
+        onDelete = ForeignKey.CASCADE)], indices = [Index(value = ["userId"])])
 data class HistoryEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val timestamp: Long,
     val date: String?,
     val time: String?,
-    @Embedded val values: WellnessValues
+    @Embedded val values: WellnessValues,
+    val userId: String,
+    val userEmail: String
 )
 
 // UI-only aggregate, not a database table.

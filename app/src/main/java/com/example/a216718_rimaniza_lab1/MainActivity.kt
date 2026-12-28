@@ -74,7 +74,7 @@ private class SessionFactory(private val application: Application, private val a
     ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T = when (modelClass) {
-        WellnessViewModel::class.java -> WellnessViewModel(application, account.accountId, account.name)
+        WellnessViewModel::class.java -> WellnessViewModel(application, account.accountId, account.name, account.email)
         Project2ViewModel::class.java -> Project2ViewModel(application, account.accountId)
         else -> error("Unknown account ViewModel")
     } as T

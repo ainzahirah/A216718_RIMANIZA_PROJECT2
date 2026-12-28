@@ -19,7 +19,7 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     // No Firebase dependency for account registration, login or logout.
-    private val accounts = LocalAccountRepository(LocalAccountDatabase.getDatabase(application))
+    private val accounts = LocalAccountRepository(WellNestDatabase.getDatabase(application))
 
     var account by mutableStateOf<AccountSession?>(null)
         private set
