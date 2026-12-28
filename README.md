@@ -200,7 +200,7 @@ Never commit Firebase service account private keys, passwords or signing keys to
 
  
 
-- [Project 1 VSR](https://youtu.be/y151Au9a6zg?si=kZHls-gw916PmENI)
+- [Project 2 VSR](https://youtu.be/y151Au9a6zg?si=kZHls-gw916PmENI)
 
 - [Project 2 GitHub repository](https://github.com/ainzahirah/A216718_RIMANIZA_PROJECT2)
 
